@@ -1,4 +1,3 @@
-
 /* main.js - masks and small interactive bits */
 document.addEventListener('DOMContentLoaded', function(){
   // Skip-link focus fix: ensure first focusable element is main
@@ -26,18 +25,27 @@ document.addEventListener('DOMContentLoaded', function(){
     });
   });
 
-  // Simple form enhancement: show thank you on submit (client-side)
+  // This is a client-side demonstration only: never submit personal data.
   const form = document.getElementById('cadastroForm');
   if(form){
     form.addEventListener('submit', function(e){
-      if(!form.checkValidity()){ return; }
+      // Cancel the browser's default GET submission before validating.
+      // Otherwise invalid form data could be appended to the page URL.
       e.preventDefault();
+
+      if(!form.checkValidity()){
+        form.reportValidity();
+        return;
+      }
+
       const btn = form.querySelector('button[type="submit"]');
+      if(!btn) return;
+
       btn.disabled = true;
       btn.textContent = 'Enviando...';
       setTimeout(()=> {
         btn.textContent = 'Enviado ✓';
-        alert('Cadastro enviado — isso é uma simulação. Verifique marcação HTML5 e scripts.');
+        alert('Cadastro simulado — nenhum dado foi enviado ou armazenado.');
         btn.disabled = false;
         btn.textContent = 'Enviar';
         form.reset();
